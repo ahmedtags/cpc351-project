@@ -46,3 +46,45 @@ The project is structured into two parts:
 2. Place the real estate dataset in the project directory.
 3. Open [`real_estate_eda.R`](real_estate_eda.R) to perform the initial pre-processing.
 4. Run [`k-means_r_analysis_1.r`](k-means_r_analysis_1.r) to perform the property segmentation analysis and view the resulting cluster groupings.
+
+---
+
+## 📸 Sample Output
+
+### 1. Multiple Linear Regression Model (Real Estate Price Prediction)
+- **Train Multiple R-Squared:** `0.9775` (97.75% of price variation explained)
+- **Train Adjusted R-Squared:** `0.9768`
+- **Test Set R-Squared:** `0.9726`
+- **Test Set Adjusted R-Squared:** `0.9705`
+- **Mean Absolute Percentage Error (MAPE):** `3.2%`
+- **Mean Absolute Error (MAE):** `$16,785`
+- **F-statistic:** `1398` (p-value < 0.05, highly significant)
+
+#### Estimated Feature Contributions (Coefficients):
+- **Bedrooms (increment of 1):** `+$50,649`
+- **Pool (add-on):** `+$47,113`
+- **Garden (add-on):** `+$31,368`
+- **Bathrooms (increment of 1):** `+$29,880`
+- **Floors (increment of 1):** `+$22,172`
+- **Garage Size (increment of 1):** `+$1,196`
+- **Year Built (increment of 1 year):** `+$1,535`
+- **Location Score (increment of 1 score point):** `+$4,674`
+- **Distance to Center (increment of 1 unit):** `-$1,874`
+
+---
+
+### 2. K-Means Clustering Model (Learner Engagement Profiling)
+- **Optimal Cluster Count (K):** `3` (Determined by Elbow method & Silhouette analysis)
+- **Average Silhouette Width:** `0.15` (sample size n=10,000)
+
+#### Developed Personas & Characteristics:
+1. **Exam-Focused (Skippers):**
+   - High quiz scores and assessments but extremely low video consumption.
+   - Low overall course completion rate due to platform compliance rules.
+2. **Minimalist Bingers (Gamers):**
+   - Highest video completion rates but extremely low time spent.
+   - Fast-forward/click-through behavior faking progress to gamify the platform metrics.
+3. **Model Students (High Engagement):**
+   - Maximum engagement across all tracked parameters (time spent, quiz scores, discussions).
+   - High overall course completion rates.
+
